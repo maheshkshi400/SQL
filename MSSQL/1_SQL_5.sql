@@ -1,0 +1,98 @@
+
+
+
+
+
+SELECT *
+FROM EMP2
+WHERE DEPTNO = 10
+AND EMPNO NOT IN (
+    SELECT EMPNO
+    FROM EMP2
+    GROUP BY EMPNO
+    HAVING COUNT(EMPNO) = 1
+);
+
+
+TABLE A	 	TABLE B
+ID	 	ID
+1	 	1
+1	 	2
+2	 	3
+3	 	3
+4	 	Null
+Null	 	 
+Null
+
+USE OTHERS;
+CREATE TABLE TABLE_A(
+    id INT 
+);
+
+CREATE table TABLE_B(
+    id INT 
+);
+drop table TABLE_A;
+drop table TABLE_B;
+
+insert into TABLE_A VALUES (1);
+insert into TABLE_A VALUES (1);
+insert into TABLE_A VALUES (2);
+insert into TABLE_A VALUES (3);
+insert into TABLE_A VALUES (4);
+insert into TABLE_A VALUES (NULL);
+insert into TABLE_A VALUES (NULL);
+
+insert into TABLE_B VALUES (1);
+insert into TABLE_B VALUES (2);
+insert into TABLE_B VALUES (3);
+insert into TABLE_B VALUES (3);
+insert into TABLE_B VALUES (NULL);
+
+SELECT * FROM TABLE_A A INNER JOIN TABLE_B B ON A.ID = B.ID;
+
+SELECT * FROM TABLE_A A LEFT OUTER JOIN TABLE_B B ON A.ID = B.ID;
+
+SELECT * FROM TABLE_A A RIGHT OUTER JOIN TABLE_B B ON A.ID = B.ID;
+
+SELECT * FROM TABLE_A A FULL OUTER JOIN TABLE_B B ON A.ID = B.ID;
+
+USE STUDENTS;
+
+udent_id	student_name	score
+1	            Alice	    85
+2	            Bob	        90
+3	            Carol	    85
+4	            David	    78
+5	            Emily	    92
+
+
+
+
+
+
+
+CREATE TABLE student_5 (
+    student_id INT ,
+    student_name VARCHAR(20),
+    score INT
+);
+
+INSERT INTO student_5 VALUES (1, 'Alice', 85);
+INSERT INTO student_5 VALUES (2, 'Bob', 90);
+INSERT INTO student_5 VALUES (3, 'Carol', 85);
+INSERT INTO student_5 VALUES (4, 'David', 78);
+INSERT INTO student_5 VALUES (5, 'Emily', 92);
+
+SELECT * FROM student_5;
+
+SELECT * FROM(SELECT student_5.*,DENSE_RANK() over (order by score desc)as rnk from student_5 ) 
+ranked_students where rnk <=5;
+
+
+
+
+
+
+
+
